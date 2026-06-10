@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Participant": {
+      "title": "Participant",
+      "description": "A tracked participant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "profileId": { "type": "string" },
+        "addedAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "fullName", "profileId", "addedAt"]
+    },
+    "Snapshot": {
+      "title": "Participant Snapshot",
+      "description": "A point-in-time record of a participant's stats.",
+      "type": "object",
+      "properties": {
+        "participantId": { "type": "string" },
+        "userId": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "date": { "type": "string" },
+        "points": { "type": "number" },
+        "badgesCount": { "type": "number" }
+      },
+      "required": ["participantId", "userId", "timestamp", "date", "points", "badgesCount"]
+    }
+  },
+  "firestore": {
+    "users/{userId}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/Participant" },
+      "description": "Stores participants added by the user."
+    },
+    "users/{userId}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/Snapshot" },
+      "description": "Stores snapshots for the user's participants."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "GDG Baku: Google Skills",
+  "description": "Google Skills Boost profile analyzer and time-based leaderboard tracker for the GDG Baku community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
